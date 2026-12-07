@@ -30,7 +30,7 @@ Open the BMAD dashboard inside VS Code, backed by the same local BMAD workspace 
 
 ## Getting started
 
-1. Install the extension from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=camilovalderrama.bmad-viewer-vscode).
+1. Install the extension from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=camilovalderrama.bmad-viewer).
 2. Open a folder that contains a `_bmad/` directory.
 3. Click the BMAD Viewer icon in the Activity Bar.
 4. Click **Open Dashboard** to launch the full viewer in the editor.
@@ -63,7 +63,7 @@ npm run package:vsix
 Install locally with:
 
 ```bash
-code --install-extension bmad-viewer-vscode-*.vsix
+code --install-extension bmad-viewer-*.vsix
 ```
 
 ## CI/CD

@@ -1,6 +1,6 @@
 {
-	"name": "bmad-viewer-vscode",
-	"displayName": "BMAD Viewer",
+	"name": "bmad-viewer",
+	"displayName": "BMAD Viewer for VS Code",
 	"description": "Open the BMAD viewer inside VS Code and work with your BMAD workspace without leaving the editor.",
 	"version": "0.5.2",
 	"publisher": "camilovalderrama",
