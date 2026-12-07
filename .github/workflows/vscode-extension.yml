@@ -106,13 +106,11 @@ jobs:
 
       - name: Package VSIX
         if: steps.changes.outputs.changed == 'true'
-        run: npm run package:vsix
+        run: npm run package:vsix -- --out marketplace.vsix
 
       - name: Publish to Visual Studio Marketplace
         if: steps.changes.outputs.changed == 'true'
-        run: >-
-          npx --yes @vscode/vsce@4.1.1 publish --oidc
-          --packagePath bmad-viewer-vscode-${{ steps.bump.outputs.version }}.vsix
+        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --packagePath marketplace.vsix
 
       - name: Commit version bump and tag
         if: steps.changes.outputs.changed == 'true'
