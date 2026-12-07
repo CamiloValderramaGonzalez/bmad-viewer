@@ -56,6 +56,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
     defaults:
       run:
         working-directory: apps/vscode-extension
@@ -69,7 +70,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: apps/vscode-extension/package-lock.json
 
@@ -109,14 +110,9 @@ jobs:
 
       - name: Publish to Visual Studio Marketplace
         if: steps.changes.outputs.changed == 'true'
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: |
-          if [ -z "$VSCE_PAT" ]; then
-            echo "::error::VSCE_PAT secret is not configured. Add it in repo Settings > Secrets."
-            exit 1
-          fi
-          npx @vscode/vsce publish -p "$VSCE_PAT" --baseImagesUrl https://raw.githubusercontent.com/RoberthDudiver/bmad-viewer/master/apps/vscode-extension
+        run: >-
+          npx --yes @vscode/vsce@4.1.1 publish --oidc
+          --packagePath bmad-viewer-vscode-${{ steps.bump.outputs.version }}.vsix
 
       - name: Commit version bump and tag
         if: steps.changes.outputs.changed == 'true'

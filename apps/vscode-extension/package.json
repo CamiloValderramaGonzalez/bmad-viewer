@@ -3,17 +3,17 @@
 	"displayName": "BMAD Viewer",
 	"description": "Open the BMAD viewer inside VS Code and work with your BMAD workspace without leaving the editor.",
 	"version": "0.5.2",
-	"publisher": "rdudiver",
+	"publisher": "camilovalderrama",
 	"icon": "media/logo.png",
 	"license": "MIT",
 	"private": true,
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/RoberthDudiver/bmad-viewer"
+		"url": "https://github.com/CamiloValderramaGonzalez/bmad-viewer"
 	},
-	"homepage": "https://github.com/RoberthDudiver/bmad-viewer",
+	"homepage": "https://github.com/CamiloValderramaGonzalez/bmad-viewer",
 	"bugs": {
-		"url": "https://github.com/RoberthDudiver/bmad-viewer/issues"
+		"url": "https://github.com/CamiloValderramaGonzalez/bmad-viewer/issues"
 	},
 	"engines": {
 		"vscode": "^1.90.0"
@@ -124,8 +124,8 @@
 		"precheck": "npm run prepare-vendor",
 		"check": "node scripts/check.mjs",
 		"prepackage:vsix": "npm run prepare-vendor",
-		"package:vsix": "vsce package --baseImagesUrl https://raw.githubusercontent.com/RoberthDudiver/bmad-viewer/master/apps/vscode-extension",
-		"publish:marketplace": "vsce publish --baseImagesUrl https://raw.githubusercontent.com/RoberthDudiver/bmad-viewer/master/apps/vscode-extension"
+		"package:vsix": "vsce package --baseImagesUrl https://raw.githubusercontent.com/CamiloValderramaGonzalez/bmad-viewer/master/apps/vscode-extension",
+		"publish:marketplace": "vsce publish --baseImagesUrl https://raw.githubusercontent.com/CamiloValderramaGonzalez/bmad-viewer/master/apps/vscode-extension"
 	},
 	"dependencies": {
 		"chokidar": "^4.0.1",
