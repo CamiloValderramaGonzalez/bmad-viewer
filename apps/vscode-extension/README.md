@@ -5,10 +5,10 @@ Open the BMAD dashboard inside VS Code, backed by the same local BMAD workspace 
 ## Screenshots
 
 ### Sidebar navigation with project detection
-![Sidebar with Open Dashboard](https://raw.githubusercontent.com/RoberthDudiver/bmad-viewer/master/apps/vscode-extension/media/screenshot-sidebar.png)
+![Sidebar with Open Dashboard](https://raw.githubusercontent.com/CamiloValderramaGonzalez/bmad-viewer/master/apps/vscode-extension/media/screenshot-sidebar.png)
 
 ### Full dashboard in the editor panel
-![Full dashboard in editor](https://raw.githubusercontent.com/RoberthDudiver/bmad-viewer/master/apps/vscode-extension/media/screenshot-dashboard.png)
+![Full dashboard in editor](https://raw.githubusercontent.com/CamiloValderramaGonzalez/bmad-viewer/master/apps/vscode-extension/media/screenshot-dashboard.png)
 
 ## Features
 
@@ -30,7 +30,7 @@ Open the BMAD dashboard inside VS Code, backed by the same local BMAD workspace 
 
 ## Getting started
 
-1. Install the extension from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=rdudiver.bmad-viewer-vscode).
+1. Install the extension from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=camilovalderrama.bmad-viewer-vscode).
 2. Open a folder that contains a `_bmad/` directory.
 3. Click the BMAD Viewer icon in the Activity Bar.
 4. Click **Open Dashboard** to launch the full viewer in the editor.
