@@ -1,22 +1,25 @@
-name: VS Code Extension
+name: BMAD Sprint Brief
 
 on:
   pull_request:
     paths:
       - 'apps/vscode-extension/**'
-      - 'src/**'
-      - 'public/**'
-      - 'package.json'
-      - 'package-lock.json'
+      - '.github/workflows/vscode-extension.yml'
   push:
     branches:
       - master
     paths:
       - 'apps/vscode-extension/**'
-      - 'src/**'
-      - 'public/**'
-      - 'package.json'
-      - 'package-lock.json'
+      - '.github/workflows/vscode-extension.yml'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish this version to the Visual Studio Marketplace
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
 
 jobs:
   package:
@@ -25,100 +28,38 @@ jobs:
       run:
         working-directory: apps/vscode-extension
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: apps/vscode-extension/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Validate extension
-        run: npm run check
-
-      - name: Package VSIX
-        run: npm run package:vsix
-
-      - name: Upload VSIX artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: bmad-viewer-vscode
-          path: apps/vscode-extension/*.vsix
-
-  publish-marketplace:
-    if: github.ref == 'refs/heads/master' && github.event_name == 'push'
-    needs: package
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      id-token: write
-    defaults:
-      run:
-        working-directory: apps/vscode-extension
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: apps/vscode-extension/package-lock.json
 
-      - name: Install dependencies
-        run: npm ci
+      - run: npm ci
+      - run: npm run check
+      - run: npm run package:vsix -- --out sprint-brief.vsix
 
-      - name: Check if extension files changed
-        id: changes
-        run: |
-          LAST_TAG=$(git tag --list 'vscode-extension-v*' --sort=-v:refname | head -n1)
-          if [ -z "$LAST_TAG" ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          else
-            CHANGED=$(git diff --name-only "$LAST_TAG"..HEAD -- . ../../src/ ../../public/ | wc -l)
-            if [ "$CHANGED" -gt 0 ]; then
-              echo "changed=true" >> "$GITHUB_OUTPUT"
-            else
-              echo "changed=false" >> "$GITHUB_OUTPUT"
-            fi
-          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bmad-sprint-brief
+          path: apps/vscode-extension/sprint-brief.vsix
+          if-no-files-found: error
 
-      - name: Bump patch version
-        if: steps.changes.outputs.changed == 'true'
-        id: bump
-        run: |
-          CURRENT=$(node -p "require('./package.json').version")
-          IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT"
-          NEW_PATCH=$((PATCH + 1))
-          NEW_VERSION="${MAJOR}.${MINOR}.${NEW_PATCH}"
-          npm version "$NEW_VERSION" --no-git-tag-version
-          echo "version=$NEW_VERSION" >> "$GITHUB_OUTPUT"
-          echo "Bumped version: $CURRENT -> $NEW_VERSION"
+  publish-marketplace:
+    if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch' && inputs.publish
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
-      - name: Package VSIX
-        if: steps.changes.outputs.changed == 'true'
-        run: npm run package:vsix -- --out marketplace.vsix
+      - uses: actions/download-artifact@v4
+        with:
+          name: bmad-sprint-brief
 
-      - name: Publish to Visual Studio Marketplace
-        if: steps.changes.outputs.changed == 'true'
-        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --packagePath marketplace.vsix
-
-      - name: Commit version bump and tag
-        if: steps.changes.outputs.changed == 'true'
-        run: |
-          cd ../..
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add apps/vscode-extension/package.json apps/vscode-extension/package-lock.json
-          git commit -m "chore: bump vscode extension to v${{ steps.bump.outputs.version }}"
-          git tag "vscode-extension-v${{ steps.bump.outputs.version }}"
-          git push origin master --tags
+      - run: npx --yes @vscode/vsce@4.1.1 publish --oidc --packagePath sprint-brief.vsix

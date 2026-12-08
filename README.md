@@ -35,7 +35,7 @@ Auto-detects your `_bmad/` folder, opens your browser, dashboard ready.
 
 **From VS Code:**
 
-The repo now includes a packaged extension project in [`apps/vscode-extension`](./apps/vscode-extension/README.md) so the same dashboard can live in the editor sidebar.
+[BMAD Sprint Brief](./apps/vscode-extension/README.md) groups sprint stories by status in the VS Code Explorer and generates a Markdown handoff.
 
 ## What you get
 

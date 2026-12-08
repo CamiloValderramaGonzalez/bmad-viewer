@@ -1,3 +1,5 @@
 .github/**
-scripts/**
+test/**
+media/**
+vendor/**
 *.vsix

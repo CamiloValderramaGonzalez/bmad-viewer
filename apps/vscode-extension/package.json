@@ -1,138 +1,95 @@
 {
-	"name": "bmad-viewer",
-	"displayName": "BMAD Viewer for VS Code",
-	"description": "Open the BMAD viewer inside VS Code and work with your BMAD workspace without leaving the editor.",
-	"version": "0.5.2",
+	"name": "bmad-sprint-brief",
+	"displayName": "BMAD Sprint Brief",
+	"description": "Review blocked, in-review, and completed BMAD stories inside VS Code and create a Markdown handoff.",
+	"version": "0.1.0",
 	"publisher": "camilovalderrama",
-	"icon": "media/logo.png",
 	"license": "MIT",
 	"private": true,
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/CamiloValderramaGonzalez/bmad-viewer"
 	},
-	"homepage": "https://github.com/CamiloValderramaGonzalez/bmad-viewer",
+	"homepage": "https://github.com/CamiloValderramaGonzalez/bmad-viewer/tree/master/apps/vscode-extension",
 	"bugs": {
 		"url": "https://github.com/CamiloValderramaGonzalez/bmad-viewer/issues"
 	},
 	"engines": {
 		"vscode": "^1.90.0"
 	},
-	"galleryBanner": {
-		"color": "#0a1628",
-		"theme": "dark"
-	},
 	"categories": [
 		"Other"
 	],
 	"keywords": [
 		"bmad",
-		"viewer",
-		"kanban",
-		"agile",
-		"github",
-		"project-management"
+		"sprint",
+		"review",
+		"handoff",
+		"markdown"
 	],
 	"main": "./extension.cjs",
-	"activationEvents": [
-		"onView:bmadViewer.dashboard",
-		"onCommand:bmadViewer.focus",
-		"onCommand:bmadViewer.refresh",
-		"onCommand:bmadViewer.openInBrowser",
-		"onCommand:bmadViewer.selectWorkspaceFolder"
-	],
+	"capabilities": {
+		"untrustedWorkspaces": {
+			"supported": true
+		}
+	},
 	"contributes": {
 		"commands": [
 			{
-				"command": "bmadViewer.focus",
-				"title": "BMAD Viewer: Open Dashboard",
-				"icon": "$(dashboard)"
-			},
-			{
-				"command": "bmadViewer.refresh",
-				"title": "BMAD Viewer: Refresh",
+				"command": "bmadSprintBrief.refresh",
+				"title": "Refresh Sprint Files",
+				"category": "BMAD Sprint Brief",
 				"icon": "$(refresh)"
 			},
 			{
-				"command": "bmadViewer.openInBrowser",
-				"title": "BMAD Viewer: Open In Browser",
-				"icon": "$(globe)"
-			},
-			{
-				"command": "bmadViewer.selectWorkspaceFolder",
-				"title": "BMAD Viewer: Select Workspace Folder",
-				"icon": "$(folder-opened)"
+				"command": "bmadSprintBrief.generate",
+				"title": "Generate Markdown Brief",
+				"category": "BMAD Sprint Brief",
+				"icon": "$(new-file)"
 			}
 		],
-		"viewsContainers": {
-			"activitybar": [
-				{
-					"id": "bmadViewer",
-					"title": "BMAD Viewer",
-					"icon": "media/bmad-activity-icon.svg"
-				}
-			]
-		},
 		"views": {
-			"bmadViewer": [
+			"explorer": [
 				{
-					"id": "bmadViewer.dashboard",
-					"name": "Dashboard",
-					"type": "webview"
+					"id": "bmadSprintBrief.sprints",
+					"name": "BMAD Sprint Brief",
+					"visibility": "collapsed"
 				}
 			]
 		},
+		"viewsWelcome": [
+			{
+				"view": "bmadSprintBrief.sprints",
+				"contents": "Open a workspace with a `sprint-status.yaml`, `sprint-status.yml` or `sprint-status.md` file."
+			}
+		],
 		"menus": {
 			"view/title": [
 				{
-					"command": "bmadViewer.refresh",
-					"when": "view == bmadViewer.dashboard",
+					"command": "bmadSprintBrief.refresh",
+					"when": "view == bmadSprintBrief.sprints",
 					"group": "navigation@1"
 				},
 				{
-					"command": "bmadViewer.openInBrowser",
-					"when": "view == bmadViewer.dashboard",
+					"command": "bmadSprintBrief.generate",
+					"when": "view == bmadSprintBrief.sprints",
 					"group": "navigation@2"
-				},
+				}
+			],
+			"view/item/context": [
 				{
-					"command": "bmadViewer.selectWorkspaceFolder",
-					"when": "view == bmadViewer.dashboard",
-					"group": "navigation@3"
+					"command": "bmadSprintBrief.generate",
+					"when": "view == bmadSprintBrief.sprints && viewItem == sprint"
 				}
 			]
-		},
-		"configuration": {
-			"title": "BMAD Viewer",
-			"properties": {
-				"bmadViewer.openOnStartup": {
-					"type": "boolean",
-					"default": false,
-					"description": "Open the BMAD Viewer container automatically when VS Code starts with a workspace."
-				},
-				"bmadViewer.preferredPort": {
-					"type": "number",
-					"default": 4100,
-					"minimum": 1024,
-					"maximum": 65535,
-					"description": "Preferred localhost port for the embedded BMAD Viewer server. The next available port is used if this one is busy."
-				}
-			}
 		}
 	},
 	"scripts": {
-		"prepare-vendor": "node scripts/prepare-vendor.mjs",
-		"precheck": "npm run prepare-vendor",
-		"check": "node scripts/check.mjs",
-		"prepackage:vsix": "npm run prepare-vendor",
-		"package:vsix": "vsce package --baseImagesUrl https://raw.githubusercontent.com/CamiloValderramaGonzalez/bmad-viewer/master/apps/vscode-extension",
-		"publish:marketplace": "vsce publish --baseImagesUrl https://raw.githubusercontent.com/CamiloValderramaGonzalez/bmad-viewer/master/apps/vscode-extension"
+		"check": "node --check extension.cjs && node --test test/sprint.test.cjs",
+		"package:vsix": "vsce package --githubBranch master"
 	},
 	"dependencies": {
-		"chokidar": "^4.0.1",
-		"fuse.js": "^7.0.0",
-		"js-yaml": "^4.3.3",
-		"marked": "^15.0.4",
-		"ws": "^8.23.1"
+		"js-yaml": "^4.3.3"
 	},
 	"devDependencies": {
 		"@vscode/vsce": "^3.6.2"
